@@ -1,7 +1,7 @@
 # 🔵 AeroLink
 
 <p align="center">
-  <b>The most advanced open-source Wi-Fi extender with a stunning glassmorphism dashboard.</b>
+  <b>An open-source Wi-Fi extender for ESP32 boards, with a glassmorphism web dashboard.</b>
 </p>
 
 <p align="center">
@@ -12,7 +12,7 @@
 
 ---
 
-AeroLink transforms your ESP32 into a powerful wireless range extender with a **premium, modern web interface**. Built from the ground up by **Aarav** ([@agra-aarav15](https://github.com/agra-aarav15)).
+AeroLink turns an ESP32 board into a wireless range extender with a **modern web interface**. Built from the ground up by **Aarav** ([@agra-aarav15](https://github.com/agra-aarav15)).
 
 
 ---
@@ -22,12 +22,12 @@ AeroLink transforms your ESP32 into a powerful wireless range extender with a **
 | Commercial Extender | AeroLink (ESP32) |
 |---------------------|------------------|
 | $50–$150+ | **~$6–$15** (ESP32 board) |
-| Locked firmware | **100% open source** |
+| Locked firmware | **Open source (MIT)** |
 | Basic UI | **Glassmorphism dashboard** |
 | Cloud-dependent | **Runs fully local** |
-| Vendor abandonware | **You own it forever** |
+| Vendor abandonware | **You can self-host and patch it** |
 
-**Best Wi-Fi extender per dollar on the planet.** Built for everyone.
+An inexpensive way to extend Wi-Fi coverage. Built for everyone.
 
 > **📦 [Download Latest Firmware](https://github.com/agra-aarav15/Aerolink/releases/latest)** — Complete flash packages for all boards
 
@@ -37,7 +37,7 @@ AeroLink transforms your ESP32 into a powerful wireless range extender with a **
 
 | Feature | Description |
 |---------|-------------|
-| 🌐 **Wi-Fi Extension** | Extend your existing Wi-Fi network seamlessly |
+| 🌐 **Wi-Fi Extension** | Extend your existing Wi-Fi network |
 | 🎨 **Glassmorphism UI** | Pure black + frosted glass dashboard with smooth animations |
 | 📡 **Network Scanner** | Scan and connect to available networks |
 | 🛡️ **Firewall (ACL)** | Fine-grained access control rules |

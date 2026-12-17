@@ -120,6 +120,17 @@ idf.py -p /dev/ttyUSB0 flash monitor
 pio run -e esp32dev -t upload
 ```
 
+### UI harness
+
+The `.uitest` harness is not a full test suite. It compiles the page templates with
+`gcc -Werror=format` to check format specifiers, renders sample pages to `.uitest/out/`,
+and runs small unit tests of firmware logic (ACL rule parsing and matching).
+
+```bash
+gcc -Werror=format -Icomponents/http_server -I.uitest/stubs .uitest/test.c -o uitest && ./uitest
+gcc -Icomponents/acl/include -I.uitest/stubs .uitest/test_acl.c -o test_acl && ./test_acl
+```
+
 ## 📂 Project Structure
 
 ```

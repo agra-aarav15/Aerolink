@@ -16,6 +16,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Run UI harness and ACL rule tests
+        run: |
+          gcc -Werror=format -Icomponents/http_server -I.uitest/stubs .uitest/test.c -o uitest && ./uitest
+          gcc -Icomponents/acl/include -I.uitest/stubs .uitest/test_acl.c -o test_acl && ./test_acl
+
       - name: ESP-IDF Build
         uses: espressif/esp-idf-ci-action@v1
         with:

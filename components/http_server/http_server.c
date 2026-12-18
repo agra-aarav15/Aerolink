@@ -43,6 +43,7 @@
 #include "cJSON.h"
 #include "esp_ota_ops.h"
 #include "esp_app_format.h"
+#include "ota_manifest.h"
 #include "esp_app_desc.h"
 #include "esp_chip_info.h"
 #include "mbedtls/pkcs5.h"
@@ -979,23 +980,32 @@ static esp_err_t ota_upload_handler(httpd_req_t *req)
                 httpd_resp_send(req, "{\"ok\":false,\"msg\":\"File too small to be firmware\"}", HTTPD_RESP_USE_STRLEN);
                 return ESP_OK;
             }
-            esp_image_header_t *hdr = (esp_image_header_t *)buf;
-            if (hdr->magic != ESP_IMAGE_HEADER_MAGIC) {
+            uint16_t firmware_chip_id = 0;
+            ota_manifest_result_t manifest = ota_manifest_check(
+                (const uint8_t *)buf, (size_t)recv_len, CONFIG_IDF_FIRMWARE_CHIP_ID, &firmware_chip_id);
+            if (manifest == OTA_MANIFEST_BAD_MAGIC) {
                 free(buf);
                 esp_ota_abort(ota_handle);
                 httpd_resp_set_type(req, "application/json");
                 httpd_resp_send(req, "{\"ok\":false,\"msg\":\"Invalid firmware file (bad magic)\"}", HTTPD_RESP_USE_STRLEN);
                 return ESP_OK;
             }
-            if (hdr->chip_id != CONFIG_IDF_FIRMWARE_CHIP_ID) {
+            if (manifest == OTA_MANIFEST_WRONG_CHIP) {
                 char msg[128];
                 snprintf(msg, sizeof(msg),
                     "{\"ok\":false,\"msg\":\"Wrong chip type (firmware: 0x%04X, this device: 0x%04X)\"}",
-                    hdr->chip_id, CONFIG_IDF_FIRMWARE_CHIP_ID);
+                    firmware_chip_id, CONFIG_IDF_FIRMWARE_CHIP_ID);
                 free(buf);
                 esp_ota_abort(ota_handle);
                 httpd_resp_set_type(req, "application/json");
                 httpd_resp_send(req, msg, HTTPD_RESP_USE_STRLEN);
+                return ESP_OK;
+            }
+            if (manifest != OTA_MANIFEST_OK) {
+                free(buf);
+                esp_ota_abort(ota_handle);
+                httpd_resp_set_type(req, "application/json");
+                httpd_resp_send(req, "{\"ok\":false,\"msg\":\"File too small to be firmware\"}", HTTPD_RESP_USE_STRLEN);
                 return ESP_OK;
             }
             header_checked = true;

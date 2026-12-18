@@ -124,11 +124,15 @@ pio run -e esp32dev -t upload
 
 The `.uitest` harness is not a full test suite. It compiles the page templates with
 `gcc -Werror=format` to check format specifiers, renders sample pages to `.uitest/out/`,
-and runs small unit tests of firmware logic (ACL rule parsing and matching).
+and runs small unit tests of firmware logic (ACL rules, DHCP reservations, port-map
+routing and OTA manifest validation).
 
 ```bash
 gcc -Werror=format -Icomponents/http_server -I.uitest/stubs .uitest/test.c -o uitest && ./uitest
 gcc -Icomponents/acl/include -I.uitest/stubs .uitest/test_acl.c -o test_acl && ./test_acl
+gcc -Iinclude -Icomponents/acl/include -I.uitest/stubs .uitest/test_dhcp.c -o test_dhcp && ./test_dhcp
+gcc -Iinclude -I.uitest/stubs .uitest/test_routing.c -o test_routing && ./test_routing
+gcc -Icomponents/http_server/include -I.uitest/stubs .uitest/test_ota_manifest.c -o test_ota_manifest && ./test_ota_manifest
 ```
 
 ## 📂 Project Structure
